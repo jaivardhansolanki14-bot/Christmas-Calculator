@@ -1,1 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Holiday Scientific Calculator</title>
+<meta name="claude:search" content="A working scientific calculator with trigonometry, logs, factorial and history. It has a pill-button keypad, a Santa cap, falling snow and four switchable themes.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<main class="calc">
+  <svg class="hat" viewBox="0 0 120 90" aria-hidden="true">
+    <path d="M14 66C20 28 50 8 76 14c20 4 32 22 33 44L89 45c2 7 4 14 5 21Z" fill="#cf3b36"/>
+    <rect x="6" y="61" width="96" height="19" rx="9.5" fill="#fff"/>
+    <circle cx="106" cy="60" r="11" fill="#fff"/>
+  </svg>
+  <div class="themes">
+    <button data-skin="dark" aria-label="Dark theme" style="--dot:#222327"></button>
+    <button data-skin="light" aria-label="Light theme" style="--dot:#fff"></button>
+    <button data-skin="claude" aria-label="Cream theme" style="--dot:#c96442"></button>
+    <button data-skin="xmas" aria-label="Christmas theme" style="--dot:linear-gradient(135deg,#1f6b4f 50%,#c8413b 50%)"></button>
+  </div>
 
+  <div class="screen">
+    <button class="log" aria-label="History" title="History">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 1 0 2.3-5.6L4 8.5M4 4v4.500h4.500M12 8v4l3 2"/></svg>
+    </button>
+    <div id="top"></div>
+    <output id="line"><span id="text">0</span><span id="ghost"></span></output>
+  </div>
+
+  <div class="pad">
+    <div class="mode"><button data-k="deg">Deg</button><i></i><button data-k="rad">Rad</button></div>
+    <button data-k="!">x!</button><button>(</button><button>)</button><button>%</button><button data-k="clear" id="clear">AC</button>
+
+    <button data-k="inv">Inv</button><button data-k="sin(" data-alt="sin⁻¹">sin</button><button data-k="ln(" data-alt="eˣ">ln</button>
+    <button class="n">7</button><button class="n">8</button><button class="n">9</button><button class="o">÷</button>
+
+    <button>π</button><button data-k="cos(" data-alt="cos⁻¹">cos</button><button data-k="log(" data-alt="10ˣ">log</button>
+    <button class="n">4</button><button class="n">5</button><button class="n">6</button><button class="o">×</button>
+
+    <button>e</button><button data-k="tan(" data-alt="tan⁻¹">tan</button><button data-k="√(" data-alt="x²">√</button>
+    <button class="n">1</button><button class="n">2</button><button class="n">3</button><button class="o">−</button>
+
+    <button data-k="Ans" data-alt="Rnd">Ans</button><button data-k="E">EXP</button><button data-k="^" data-alt="ʸ√x">xʸ</button>
+    <button class="n">0</button><button class="n">.</button><button class="eq">=</button><button class="o">+</button>
+
+    <div id="history" hidden></div>
+  </div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
